@@ -3,7 +3,7 @@ import styles from "./List.module.css";
 
 function List() {
   const [input, setInput] = useState(""); //input const
-  const [list, setList] = useState([]); // list const (Added [] insied usestate to indicate it is a list)
+  const [list, setList] = useState([]); // list const (Added [] inside usestate to indicate it is a list)
 
   function InputListener(e) {
     setInput(e.target.value);
@@ -16,9 +16,9 @@ function List() {
     if (input.trim() !== "") {
       //if input.trim (trim meaning it deletes any spaces "  Shaker  " becomes "Shaker") is not blank then do the function below:
       setList([...list, { text: input, completed: false }]);
-      //Targeted the set list, added brackets since we want to edit inside the list to directly affect the elements. (...list means add a new blank line inside the list),(then we add squirly brackets to add two properyies: text - which is the actual text amd completed - which indicates if the box is checked or not.)
+      //Targeted the set list, added brackets since we want to edit inside the list to directly affect the elements. (...list means create a new copy since react doesn't like editing things directly),(then we add squirly brackets to add two properties: text - which is the actual text and completed - which indicates if the box is checked or not. Started with false because the box isn't checked yet in the beginning.)
       setInput("");
-      // Reset setInput to blank. Without this, each time a user inputs something, it's added (ex. 1.Shaker 2. Aljoubori, it becomes 1.Shaker 2. ShakerAljoubori not 1. Shaker 2. Aljubori)
+      // Reset setInput to blank. Without this, each time a user inputs something, it's added (ex. 1.Shaker 2. Aljoubori, it becomes 1.Shaker 2. ShakerAljoubori not 1. Shaker 2. Aljoubori)
     }
   }
 
