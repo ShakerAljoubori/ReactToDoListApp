@@ -1,5 +1,4 @@
 import { useState } from "react";
-import styles from "./List.module.css";
 
 function List() {
   const [input, setInput] = useState(""); //input const
@@ -48,26 +47,26 @@ function List() {
   }
 
   return (
-    <div className={styles.container}>
-      <h1>To-Do List App</h1>
+    <div>
+      <h1 className="font-medium text-3xl mb-5">To-Do List App</h1>
       <form onSubmit={AddItem}>
         {/* added the OnSubmit property so if we click the submit button, the AddItem function will execute */}
         <input
           type="text"
+          className="border border-emerald-700 focus:border-emerald-700 focus:outline-none p-2 rounded-md"
           value={input}
           onChange={InputListener}
           placeholder="Add an item"
         />
-        <button type="submit" className={styles.button}>
-          Add
-        </button>
+        <button type="submit" className="cursor-pointer ml-5 w-[7vh] bg-emerald-700 rounded-[50px] mb-6 transition-transform duration-200 hover:scale-110">Add</button>
       </form>
 
       <ol>
         {list.map((item, index) => (
           // Targeted the list(.map means it will loop through or check every item in the list) then we added keys like item and index.
           // Item needs to be added first before index for some reason. It is what it is.
-          <li key={index} className={item.completed ? styles.completed : ""}>
+          <li key={index}
+          className={item.completed ? "line-through text-grey-400" : "text-white"}>
             <input
               type="checkbox"
               checked={item.completed}
